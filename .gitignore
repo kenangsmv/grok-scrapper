@@ -1,0 +1,14 @@
+node_modules/
+dist/
+storage/
+*.log
+.env
+storageState.json
+loadtest-result.json
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
