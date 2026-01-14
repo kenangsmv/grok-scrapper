@@ -6,22 +6,60 @@
 export const SELECTORS = {
   // Prompt editor (TipTap contenteditable)
   promptEditor: [
-    'form .tiptap.ProseMirror[contenteditable="true"]',
-    'div.query-bar .ProseMirror[contenteditable="true"]',
-    'div.ProseMirror[contenteditable="true"][tabindex="0"]',
+    // Best: explicit aria-label
+    'textarea[aria-label]',
+
+    // Scoped to query bar to avoid accidental matches
+    'div.query-bar textarea',
+
+    // More specific: query-bar + textarea with expected styling
+    'div.query-bar textarea.w-full.bg-transparent',
+
+    // Fallback: any textarea inside the main prompt form
+    'form.w-full textarea',
   ],
 
-  // Prompt form container
+  /**
+   * Prompt form container
+   * In the provided HTML, outer wrapper is: div.w-full.mb-3 > form.w-full.text-base...
+   */
   promptForm: [
+    // Most specific and stable based on your outerHTML
+    'div.w-full.mb-3 > form.w-full.text-base',
+
+    // Fallbacks
     'div.w-full.mb-3 form.w-full',
     'form.w-full.text-base',
     'form.w-full',
   ],
 
-  // Submit button (fallback only - prefer Enter key)
+  /**
+   * Submit button
+   * Note: In your HTML, the submit button is inside a `div.hidden`
+   * and can be disabled. So prefer Enter key on textarea.
+   */
   submitButton: [
+    // If sometimes becomes visible/enabled
+    'form button[type="submit"][aria-label]',
     'form button[type="submit"]',
-    'form button:has-text("Submit")',
+
+    // Very specific fallback (even if hidden in some cases)
+    'div.query-bar button[type="submit"]',
+  ],
+
+  /**
+   * Helpful: Attach button (optional)
+   */
+  attachButton: [
+    'button[aria-label="Ekle"]',
+    'div.query-bar button.group\\/attach-button',
+  ],
+
+  /**
+   * Optional: Voice mode button (optional)
+   */
+  voiceModeButton: [
+    'button[aria-label="Ses moduna gir"]',
   ],
 
   // Conversation container
@@ -120,8 +158,7 @@ export const SELECTORS = {
     'aside button:has(svg.lucide-x)',
   ],
 
-  // Auth/captcha indicators
-  loginButton: 'button:has-text("Log in")',
+  // Captcha indicator (kept for potential future blocking detection)
   captchaFrame: 'iframe[src*="captcha"]',
 };
 

@@ -186,10 +186,6 @@ export class GrokUiRunner implements IGrokRunner {
   }
 
   private async checkForBlockers(page: Page): Promise<void> {
-    const loginButton = page.locator(SELECTORS.loginButton);
-    if (await loginButton.count() > 0) {
-      throw new AuthRequiredError();
-    }
 
     const captchaFrame = page.locator(SELECTORS.captchaFrame);
     if (await captchaFrame.count() > 0) {
