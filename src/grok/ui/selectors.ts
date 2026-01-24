@@ -4,19 +4,29 @@
  */
 
 export const SELECTORS = {
-  // Prompt editor (TipTap contenteditable)
+  // Prompt editor (textarea, input, or contenteditable)
   promptEditor: [
     // Best: explicit aria-label
     'textarea[aria-label]',
+    'input[aria-label]',
 
     // Scoped to query bar to avoid accidental matches
     'div.query-bar textarea',
+    'div.query-bar input',
+    'div.query-bar [contenteditable="true"]',
 
     // More specific: query-bar + textarea with expected styling
     'div.query-bar textarea.w-full.bg-transparent',
+    'div.query-bar input.w-full.bg-transparent',
+
+    // Locale-specific label (Turkish)
+    'textarea[aria-label="Grok\'a her şeyi sor"]',
+    'input[aria-label="Grok\'a her şeyi sor"]',
 
     // Fallback: any textarea inside the main prompt form
     'form.w-full textarea',
+    'form.w-full input',
+    'form.w-full [contenteditable="true"]',
   ],
 
   /**
@@ -31,6 +41,7 @@ export const SELECTORS = {
     'div.w-full.mb-3 form.w-full',
     'form.w-full.text-base',
     'form.w-full',
+    'div.query-bar',
   ],
 
   /**
@@ -42,6 +53,7 @@ export const SELECTORS = {
     // If sometimes becomes visible/enabled
     'form button[type="submit"][aria-label]',
     'form button[type="submit"]',
+    'button[aria-label="Gönder"]',
 
     // Very specific fallback (even if hidden in some cases)
     'div.query-bar button[type="submit"]',
@@ -60,6 +72,14 @@ export const SELECTORS = {
    */
   voiceModeButton: [
     'button[aria-label="Ses moduna gir"]',
+  ],
+
+  /**
+   * Prompt placeholder text (optional diagnostic)
+   */
+  promptPlaceholder: [
+    'div.query-bar span.text-fg-secondary',
+    'div.query-bar span:has-text("Ne bilmek istiyorsun?")',
   ],
 
   // Conversation container

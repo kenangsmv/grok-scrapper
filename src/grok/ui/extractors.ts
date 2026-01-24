@@ -12,7 +12,7 @@ export function normalizeText(text: string): string {
 export async function findPromptEditor(page: Page): Promise<Locator> {
   for (const selector of SELECTORS.promptEditor) {
     const locator = page.locator(selector).first();
-    if (await locator.count() > 0) {
+    if (await locator.count() > 0 && await locator.isVisible()) {
       return locator;
     }
   }

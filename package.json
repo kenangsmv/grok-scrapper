@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "auth": "ts-node scripts/save-storage-state.ts",
-    "loadtest": "ts-node scripts/loadtest.ts"
+    "loadtest": "ts-node scripts/loadtest.ts",
+    "report": "ts-node scripts/generate-report.ts"
   },
   "keywords": ["grok", "scraper", "playwright", "web-automation"],
   "author": "",
